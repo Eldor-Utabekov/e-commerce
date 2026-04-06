@@ -8,7 +8,7 @@ def run_ingestion():
     data_dir = os.path.join(project_root, "data")
     bronze_dir = os.path.join(data_dir, "bronze")
     
-    # 2. Ensure the 'bronze' folder exists
+    # Ensure the 'bronze' folder exists
     if not os.path.exists(bronze_dir):
         os.makedirs(bronze_dir, exist_ok=True)
         print(f"Created directory: {bronze_dir}")
@@ -28,7 +28,7 @@ def run_ingestion():
         'product_category_name_translation.csv'
     ]
 
-    # 3. Process the files
+    # Process the files
     for file in raw_files:
         source_path = os.path.join(data_dir, file)
         
@@ -45,11 +45,10 @@ def run_ingestion():
             
             # Save to Parquet
             df.to_parquet(target_path, index=False)
-            print(f"✅ bronze: {out_name}")
+            print(f"bronze: {out_name}")
         else:
-            # If it fails, it will tell us the EXACT path it tried to open
-            print(f"❌ Missing: {file}")
-            print(f"   Checked path: {source_path}")
+            print(f"Missing: {file}")
+            print(f"Checked path: {source_path}")
 
 if __name__ == "__main__":
     run_ingestion()

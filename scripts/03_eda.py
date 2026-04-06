@@ -25,13 +25,13 @@ def run_full_audit():
             
         df = pd.read_parquet(path)
         
-        # 1. Row Count
+        # Row Count
         count = len(df)
         
-        # 2. Duplicate Check
+        #Duplicate Check
         dupes = df.duplicated().sum()
         
-        # 3. Null Check (Across all columns)
+        #Null Check (Across all columns)
         null_count = df.isnull().sum().sum()
         
         results.append({
@@ -41,7 +41,7 @@ def run_full_audit():
             "Total Nulls": null_count
         })
 
-        # 4. Specific Logic Checks (Anomalies)
+        #Specific Logic Checks (Anomalies)
         if name == "Fact Orders":
             neg_price = df[df['price'] < 0].shape[0]
             neg_delivery = df[df['delivery_time_days'] < 0].shape[0]

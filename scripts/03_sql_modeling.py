@@ -11,7 +11,7 @@ def run_modeling_sql():
     os.makedirs(gold_dir, exist_ok=True)
     con = duckdb.connect()
 
-    # 1. THE FACT TABLE (Using customer_unique_id for LTV and correct grouping)
+    #THE FACT TABLE (Using customer_unique_id for LTV and correct grouping)
     sql_fact_orders = f"""
         CREATE OR REPLACE TABLE fact_orders AS
         SELECT DISTINCT
@@ -35,7 +35,7 @@ def run_modeling_sql():
         WHERE i.price > 0
     """
 
-    # 2. THE CUSTOMER DIMENSION (Using unique_id as the primary key)
+    #THE CUSTOMER DIMENSION (Using unique_id as the primary key)
     sql_dim_customers = f"""
         CREATE OR REPLACE TABLE dim_customers AS
         SELECT DISTINCT ON (c.customer_unique_id)
@@ -50,7 +50,7 @@ def run_modeling_sql():
         ON c.customer_zip_code_prefix = g.geolocation_zip_code_prefix
     """
 
-    # 3. THE SELLER DIMENSION
+    # THE SELLER DIMENSION
     sql_dim_sellers = f"""
         CREATE OR REPLACE TABLE dim_sellers AS
         SELECT s.*, g.geolocation_lat, g.geolocation_lng
@@ -59,7 +59,7 @@ def run_modeling_sql():
         ON s.seller_zip_code_prefix = g.geolocation_zip_code_prefix
     """
 
-    # 4. THE PRODUCT DIMENSION
+    # THE PRODUCT DIMENSION
     sql_dim_products = f"""
         CREATE OR REPLACE TABLE dim_products AS 
         SELECT 
@@ -72,7 +72,7 @@ def run_modeling_sql():
         FROM '{silver_dir}/clean_products.parquet' p
     """
 
-    # 5. THE DATE DIMENSION
+    #THE DATE DIMENSION
     sql_dim_date = f"""
         CREATE OR REPLACE TABLE dim_date AS
         SELECT 
