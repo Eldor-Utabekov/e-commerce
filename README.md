@@ -1,11 +1,16 @@
-# 📊 Strategic E-Commerce Growth & Operations Dashboard (Olist)
+# 📊 E-commerce Sales Analysis & Dashboard
+<img width="1316" height="720" alt="image" src="https://github.com/user-attachments/assets/4f17ec29-873f-4c99-959f-e2dc1cfbf3ba" />
+<img width="1315" height="741" alt="image" src="https://github.com/user-attachments/assets/cc02b69b-c9f2-43f0-bb37-56f91033e2a1" />
 
-## Executive Summary
 
-This project delivers a **360-degree analytical solution** for the Olist e-commerce ecosystem, combining revenue, customer behavior, and logistics performance into a single decision-making framework.
 
-A full **end-to-end pipeline** was built — from raw relational data to a structured **star schema** powering a 5-page Power BI dashboard.
+This project analyzes e-commerce sales data using SQL and Python, and presents business insights through an interactive Power BI dashboard.
 
+## Goals
+- Analyze sales performance
+- Identify top products and customer segments
+- Track revenue trends
+- Build an interactive dashboard for decision-making
 ### Core Finding
 
 The analysis uncovered a critical business issue:
@@ -220,6 +225,14 @@ A structured **multi-layer ETL pipeline** was implemented:
   - Business-focused UX  
 
 ---
+
+## Tools Used
+- SQL (data extraction & transformation)
+- Python (pandas, analysis)
+- Power BI (dashboard & visualization)
+
+---
+  
 
 ## Conclusion
 
